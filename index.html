@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Krishi Mitra 🌾 | Mandi Price Compare</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:#F0FDF4}
+.hero{background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;text-align:center;padding:40px 16px;border-radius:0 0 30px 30px}
+.hero h1{font-size:34px}.hero p{margin-top:8px;opacity:.9;line-height:1.6}
+.box{max-width:750px;margin:auto;padding:16px}
+h3{margin:22px 0 10px;text-align:center}
+select{width:100%;padding:13px;border-radius:12px;border:1px solid #BBF7D0;font-size:15px;margin-bottom:12px;background:#fff}
+table{width:100%;background:#fff;border-radius:14px;overflow:hidden;border-collapse:collapse;box-shadow:0 3px 10px rgba(0,0,0,.05)}
+th{background:#16A34A;color:#fff;padding:12px;font-size:13px;text-align:left}
+td{padding:12px;border-bottom:1px solid #F0FDF4;font-size:14px}
+.best{background:#DCFCE7;font-weight:bold;color:#166534}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.05);display:flex;gap:12px;align-items:center}
+.card span{font-size:38px}.card b{font-size:16px}.card p{color:#64748B;font-size:13px;margin-top:3px;line-height:1.5}
+.btn{background:#16A34A;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;cursor:pointer;white-space:nowrap}
+.btn2{background:#F97316}
+</style>
+</head>
+<body>
+<div class="hero"><h1>🌾 Krishi Mitra</h1><p>World + India + State Mandi Price<br>Compare Karo, Sahi Daam Pe Becho!</p></div>
+<div class="box">
+
+<h3>🌍 1. Mandi Price - World vs India</h3>
+<select id="crop" onchange="changeCrop()">
+<option value="wheat">🌾 Gehun / Wheat</option>
+<option value="rice">🍚 Dhaan / Rice</option>
+<option value="potato">🥔 Aloo / Potato</option>
+<option value="onion">🧅 Pyaaz / Onion</option>
+</select>
+<table>
+<tr><th>Jagah</th><th>Price / Quintal</th><th>Status</th></tr>
+<tr><td>🌍 World Market</td><td id="world">₹2,850</td><td>🔴 High</td></tr>
+<tr><td>🇮🇳 India Avg</td><td id="india">₹2,425</td><td>🟡 Medium</td></tr>
+<tr class="best"><td>🏆 Best State</td><td id="best">Bihar - ₹2,600</td><td>🟢 Best Price!</td></tr>
+</table>
+
+<h3>📊 2. State Wise Price Compare</h3>
+<table>
+<tr><th>State</th><th>Gehun Price</th><th>Fark</th></tr>
+<tr><td>Bihar</td><td>₹2,600</td><td style="color:#16A34A">+ ₹175 ⬆️</td></tr>
+<tr><td>Punjab</td><td>₹2,425</td><td>MSP Rate</td></tr>
+<tr><td>UP</td><td>₹2,380</td><td style="color:#DC2626">- ₹45 ⬇️</td></tr>
+<tr><td>MP</td><td>₹2,410</td><td style="color:#DC2626">- ₹15 ⬇️</td></tr>
+<tr><td>Haryana</td><td>₹2,450</td><td style="color:#16A34A">+ ₹25 ⬆️</td></tr>
+</table>
+<p style="text-align:center;font-size:13px;color:#16A34A;margin-top:8px;font-weight:bold;">👉 Bihar me sabse zyada daam hai, yahi becho!</p>
+
+<h3>🌱 3. Saare Crops Ka Compare</h3>
+<table>
+<tr><th>Crop</th><th>Price</th><th>Profit</th></tr>
+<tr><td>🌾 Gehun</td><td>₹2,425</td><td>⭐⭐⭐</td></tr>
+<tr><td>🍚 Dhaan</td><td>₹2,203</td><td>⭐⭐</td></tr>
+<tr><td>🥔 Aloo</td><td>₹1,200</td><td>⭐⭐⭐⭐</td></tr>
+<tr><td>🧅 Pyaaz</td><td>₹2,800</td><td>⭐⭐⭐⭐⭐ Best!</td></tr>
+</table>
+
+<h3>👨‍🌾 4. Farmers Jo Bechna Chahte Hai</h3>
+<div class="card"><span>👨‍🌾</span><div style="flex:1"><b>Ramesh Kumar - Rohtas, Bihar</b><p>🌾 Gehun - 50 Quintal | ₹2,600 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Ramesh - 98765 43210')">Call Farmer</button></div>
+<div class="card"><span>👩‍🌾</span><div style="flex:1"><b>Sunita Devi - Sasaram</b><p>🧅 Pyaaz - 20 Quintal | ₹2,800 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Sunita - 98765 43211')">Call Farmer</button></div>
+<div class="card"><span>👨‍🌾</span><div style="flex:1"><b>Mohan Singh - Punjab</b><p>🍚 Dhaan - 100 Quintal | ₹2,200 / Quintal</p></div><button class="btn" onclick="alert('Mohan - 98765 43212')">Call Farmer</button></div>
+
+<h3>🛒 5. Log Jo Kharidna Chahte Hai</h3>
+<div class="card"><span>🏪</span><div style="flex:1"><b>Sharma Kirana Store - Patna</b><p>Chahiye: Gehun 30 Quintal | Budget: ₹2,500 / Quintal</p></div><button class="btn btn2" onclick="alert('Buyer se baat karo')">Contact</button></div>
+<div class="card"><span>🏭</span><div style="flex:1"><b>Annapurna Mill - Delhi</b><p>Chahiye: Dhaan 200 Quintal | Budget: ₹2,300 / Quintal</p></div><button class="btn btn2" onclick="alert('Buyer se baat karo')">Contact</button></div>
+
+<p style="text-align:center;color:#94A3B8;font-size:13px;margin-top:16px;">Made with ❤️ by Divyanshi Priya | Data: Agmarknet + eNAM Demo</p>
+</div>
+<script>
+function changeCrop(){
+let c=document.getElementById('crop').value;
+let w=document.getElementById('world'), i=document.getElementById('india'), b=document.getElementById('best');
+if(c=='wheat'){w.innerText='₹2,850';i.innerText='₹2,425';b.innerText='Bihar - ₹2,600'}
+if(c=='rice'){w.innerText='₹3,100';i.innerText='₹2,203';b.innerText='Punjab - ₹2,350'}
+if(c=='potato'){w.innerText='₹1,500';i.innerText='₹1,200';b.innerText='UP - ₹1,350'}
+if(c=='onion'){w.innerText='₹3,200';i.innerText='₹2,800';b.innerText='Maharashtra - ₹3,000'}
+}
+</script>
+</body>
+</html>
