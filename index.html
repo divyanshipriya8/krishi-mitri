@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Krishi Mitra 🌾 | Mandi Price Compare</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
-body{background:#F0FDF4}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#F0FDF4;color:#1e293b}
 .hero{background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;text-align:center;padding:40px 16px;border-radius:0 0 30px 30px}
-.hero h1{font-size:34px}.hero p{margin-top:8px;opacity:.9;line-height:1.6}
+.hero h1{font-size:34px}.hero p{margin-top:8px;opacity:.95;line-height:1.6}
 .box{max-width:750px;margin:auto;padding:16px}
-h3{margin:22px 0 10px;text-align:center}
-select{width:100%;padding:13px;border-radius:12px;border:1px solid #BBF7D0;font-size:15px;margin-bottom:12px;background:#fff}
+h3{margin:26px 0 10px;text-align:center}
+select,input{width:100%;padding:13px;border-radius:12px;border:1px solid #BBF7D0;font-size:15px;margin-bottom:12px;background:#fff}
 table{width:100%;background:#fff;border-radius:14px;overflow:hidden;border-collapse:collapse;box-shadow:0 3px 10px rgba(0,0,0,.05)}
 th{background:#16A34A;color:#fff;padding:12px;font-size:13px;text-align:left}
 td{padding:12px;border-bottom:1px solid #F0FDF4;font-size:14px}
@@ -20,66 +20,103 @@ td{padding:12px;border-bottom:1px solid #F0FDF4;font-size:14px}
 .card span{font-size:38px}.card b{font-size:16px}.card p{color:#64748B;font-size:13px;margin-top:3px;line-height:1.5}
 .btn{background:#16A34A;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;cursor:pointer;white-space:nowrap}
 .btn2{background:#F97316}
+.result{background:#DCFCE7;border-radius:14px;padding:16px;text-align:center;font-weight:bold;color:#166534;line-height:1.7}
+.note{text-align:center;font-size:13px;color:#16A34A;margin-top:8px;font-weight:bold}
+footer{text-align:center;color:#94A3B8;font-size:13px;margin:20px 0}
+@media(max-width:560px){.card{flex-wrap:wrap}}
 </style>
 </head>
 <body>
-<div class="hero"><h1>🌾 Krishi Mitra</h1><p>World + India + State Mandi Price<br>Compare Karo, Sahi Daam Pe Becho!</p></div>
+<div class="hero">
+  <h1>🌾 Krishi Mitra</h1>
+  <p>World + India + State Mandi Prices<br>Compare prices, sell at the right rate, without a broker!</p>
+</div>
+
 <div class="box">
 
-<h3>🌍 1. Mandi Price - World vs India</h3>
-<select id="crop" onchange="changeCrop()">
-<option value="wheat">🌾 Gehun / Wheat</option>
-<option value="rice">🍚 Dhaan / Rice</option>
-<option value="potato">🥔 Aloo / Potato</option>
-<option value="onion">🧅 Pyaaz / Onion</option>
+<h3>🌍 1. Mandi Price: World vs India</h3>
+<select id="crop" onchange="render()">
+  <option value="wheat">🌾 Wheat</option>
+  <option value="rice">🍚 Rice (Paddy)</option>
+  <option value="potato">🥔 Potato</option>
+  <option value="onion">🧅 Onion</option>
 </select>
 <table>
-<tr><th>Jagah</th><th>Price / Quintal</th><th>Status</th></tr>
-<tr><td>🌍 World Market</td><td id="world">₹2,850</td><td>🔴 High</td></tr>
-<tr><td>🇮🇳 India Avg</td><td id="india">₹2,425</td><td>🟡 Medium</td></tr>
-<tr class="best"><td>🏆 Best State</td><td id="best">Bihar - ₹2,600</td><td>🟢 Best Price!</td></tr>
+  <tr><th>Place</th><th>Price / Quintal</th><th>Status</th></tr>
+  <tr><td>🌍 World Market</td><td id="world"></td><td>🔴 High</td></tr>
+  <tr><td>🇮🇳 India Average</td><td id="india"></td><td>🟡 Medium</td></tr>
+  <tr class="best"><td>🏆 Best State</td><td id="best"></td><td>🟢 Best Price!</td></tr>
 </table>
 
 <h3>📊 2. State Wise Price Compare</h3>
 <table>
-<tr><th>State</th><th>Gehun Price</th><th>Fark</th></tr>
-<tr><td>Bihar</td><td>₹2,600</td><td style="color:#16A34A">+ ₹175 ⬆️</td></tr>
-<tr><td>Punjab</td><td>₹2,425</td><td>MSP Rate</td></tr>
-<tr><td>UP</td><td>₹2,380</td><td style="color:#DC2626">- ₹45 ⬇️</td></tr>
-<tr><td>MP</td><td>₹2,410</td><td style="color:#DC2626">- ₹15 ⬇️</td></tr>
-<tr><td>Haryana</td><td>₹2,450</td><td style="color:#16A34A">+ ₹25 ⬆️</td></tr>
+  <tr><th>State</th><th id="stateHead">Price</th><th>Difference</th></tr>
+  <tbody id="states"></tbody>
 </table>
-<p style="text-align:center;font-size:13px;color:#16A34A;margin-top:8px;font-weight:bold;">👉 Bihar me sabse zyada daam hai, yahi becho!</p>
+<p class="note" id="advice"></p>
 
-<h3>🌱 3. Saare Crops Ka Compare</h3>
+<h3>🧮 3. How Much Will You Earn?</h3>
+<input type="number" id="qty" value="50" min="1" oninput="render()" placeholder="Enter quantity in quintals">
+<div class="result" id="earn"></div>
+
+<h3>🌱 4. Compare All Crops</h3>
 <table>
-<tr><th>Crop</th><th>Price</th><th>Profit</th></tr>
-<tr><td>🌾 Gehun</td><td>₹2,425</td><td>⭐⭐⭐</td></tr>
-<tr><td>🍚 Dhaan</td><td>₹2,203</td><td>⭐⭐</td></tr>
-<tr><td>🥔 Aloo</td><td>₹1,200</td><td>⭐⭐⭐⭐</td></tr>
-<tr><td>🧅 Pyaaz</td><td>₹2,800</td><td>⭐⭐⭐⭐⭐ Best!</td></tr>
+  <tr><th>Crop</th><th>India Price</th><th>Profit Level</th></tr>
+  <tr><td>🌾 Wheat</td><td>₹2,425</td><td>⭐⭐⭐</td></tr>
+  <tr><td>🍚 Rice (Paddy)</td><td>₹2,203</td><td>⭐⭐</td></tr>
+  <tr><td>🥔 Potato</td><td>₹1,200</td><td>⭐⭐⭐⭐</td></tr>
+  <tr><td>🧅 Onion</td><td>₹2,800</td><td>⭐⭐⭐⭐⭐ Best!</td></tr>
 </table>
 
-<h3>👨‍🌾 4. Farmers Jo Bechna Chahte Hai</h3>
-<div class="card"><span>👨‍🌾</span><div style="flex:1"><b>Ramesh Kumar - Rohtas, Bihar</b><p>🌾 Gehun - 50 Quintal | ₹2,600 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Ramesh - 98765 43210')">Call Farmer</button></div>
-<div class="card"><span>👩‍🌾</span><div style="flex:1"><b>Sunita Devi - Sasaram</b><p>🧅 Pyaaz - 20 Quintal | ₹2,800 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Sunita - 98765 43211')">Call Farmer</button></div>
-<div class="card"><span>👨‍🌾</span><div style="flex:1"><b>Mohan Singh - Punjab</b><p>🍚 Dhaan - 100 Quintal | ₹2,200 / Quintal</p></div><button class="btn" onclick="alert('Mohan - 98765 43212')">Call Farmer</button></div>
+<h3>👨‍🌾 5. Farmers Who Want to Sell</h3>
+<div class="card"><span>👨‍🌾</span><div style="flex:1"><b>Ramesh Kumar, Rohtas, Bihar</b><p>🌾 Wheat, 50 Quintal | ₹2,600 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Demo contact: +91 98XXX XXXXX')">Call Farmer</button></div>
+<div class="card"><span>👩‍🌾</span><div style="flex:1"><b>Sunita Devi, Sasaram, Bihar</b><p>🧅 Onion, 20 Quintal | ₹2,800 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Demo contact: +91 98XXX XXXXX')">Call Farmer</button></div>
+<div class="card"><span>👨‍🌾</span><div style="flex:1"><b>Mohan Singh, Punjab</b><p>🍚 Rice (Paddy), 100 Quintal | ₹2,200 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Demo contact: +91 98XXX XXXXX')">Call Farmer</button></div>
 
-<h3>🛒 5. Log Jo Kharidna Chahte Hai</h3>
-<div class="card"><span>🏪</span><div style="flex:1"><b>Sharma Kirana Store - Patna</b><p>Chahiye: Gehun 30 Quintal | Budget: ₹2,500 / Quintal</p></div><button class="btn btn2" onclick="alert('Buyer se baat karo')">Contact</button></div>
-<div class="card"><span>🏭</span><div style="flex:1"><b>Annapurna Mill - Delhi</b><p>Chahiye: Dhaan 200 Quintal | Budget: ₹2,300 / Quintal</p></div><button class="btn btn2" onclick="alert('Buyer se baat karo')">Contact</button></div>
+<h3>🛒 6. Buyers Who Want to Buy</h3>
+<div class="card"><span>🏪</span><div style="flex:1"><b>Sharma Kirana Store, Patna</b><p>Wants: Wheat, 30 Quintal | Budget: ₹2,500 / Quintal</p></div><button class="btn btn2" onclick="alert('Demo contact: +91 98XXX XXXXX')">Contact</button></div>
+<div class="card"><span>🏭</span><div style="flex:1"><b>Annapurna Mill, Delhi</b><p>Wants: Rice (Paddy), 200 Quintal | Budget: ₹2,300 / Quintal</p></div><button class="btn btn2" onclick="alert('Demo contact: +91 98XXX XXXXX')">Contact</button></div>
 
-<p style="text-align:center;color:#94A3B8;font-size:13px;margin-top:16px;">Made with ❤️ by Divyanshi Priya | Data: Agmarknet + eNAM Demo</p>
+<footer>Made with ❤️ by Divyanshi Priya | Demo data based on Agmarknet and eNAM</footer>
 </div>
+
 <script>
-function changeCrop(){
-let c=document.getElementById('crop').value;
-let w=document.getElementById('world'), i=document.getElementById('india'), b=document.getElementById('best');
-if(c=='wheat'){w.innerText='₹2,850';i.innerText='₹2,425';b.innerText='Bihar - ₹2,600'}
-if(c=='rice'){w.innerText='₹3,100';i.innerText='₹2,203';b.innerText='Punjab - ₹2,350'}
-if(c=='potato'){w.innerText='₹1,500';i.innerText='₹1,200';b.innerText='UP - ₹1,350'}
-if(c=='onion'){w.innerText='₹3,200';i.innerText='₹2,800';b.innerText='Maharashtra - ₹3,000'}
+const data = {
+  wheat:  {name:"Wheat", world:2850, india:2425, states:[["Bihar",2600],["Haryana",2450],["Punjab",2425],["Madhya Pradesh",2410],["Uttar Pradesh",2380]]},
+  rice:   {name:"Rice (Paddy)", world:3100, india:2203, states:[["Punjab",2350],["Haryana",2280],["Uttar Pradesh",2210],["Bihar",2180],["West Bengal",2150]]},
+  potato: {name:"Potato", world:1500, india:1200, states:[["Uttar Pradesh",1350],["West Bengal",1280],["Bihar",1220],["Punjab",1180],["Madhya Pradesh",1150]]},
+  onion:  {name:"Onion", world:3200, india:2800, states:[["Maharashtra",3000],["Madhya Pradesh",2920],["Karnataka",2850],["Bihar",2800],["Rajasthan",2720]]}
+};
+const rs = n => "₹" + n.toLocaleString("en-IN");
+
+function render(){
+  const d = data[document.getElementById("crop").value];
+  const sorted = [...d.states].sort((a,b) => b[1] - a[1]);
+  const best = sorted[0];
+
+  document.getElementById("world").innerText = rs(d.world);
+  document.getElementById("india").innerText = rs(d.india);
+  document.getElementById("best").innerText = best[0] + " - " + rs(best[1]);
+  document.getElementById("stateHead").innerText = d.name + " Price";
+
+  document.getElementById("states").innerHTML = sorted.map(([state, price]) => {
+    const diff = price - d.india;
+    const label = diff > 0 ? `<span style="color:#16A34A">+ ${rs(diff)} ⬆️</span>`
+                : diff < 0 ? `<span style="color:#DC2626">- ${rs(-diff)} ⬇️</span>`
+                : "India Average";
+    return `<tr class="${state === best[0] ? "best" : ""}"><td>${state}</td><td>${rs(price)}</td><td>${label}</td></tr>`;
+  }).join("");
+
+  document.getElementById("advice").innerText =
+    "👉 " + best[0] + " has the highest price for " + d.name + ". Sell there if you can!";
+
+  const qty = Math.max(1, Number(document.getElementById("qty").value) || 1);
+  const extra = (best[1] - d.india) * qty;
+  document.getElementById("earn").innerHTML =
+    qty + " quintal " + d.name + " in " + best[0] + " = " + rs(best[1] * qty) +
+    "<br>That is " + rs(extra) + " extra compared to the India average price 🎉";
 }
+render();
 </script>
 </body>
 </html>
