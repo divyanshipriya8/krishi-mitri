@@ -1,122 +1,170 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Krishi Mitra 🌾 | Mandi Price Compare</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Divyanshi Priya | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{background:#F0FDF4;color:#1e293b}
-.hero{background:linear-gradient(135deg,#16A34A,#22C55E);color:#fff;text-align:center;padding:40px 16px;border-radius:0 0 30px 30px}
-.hero h1{font-size:34px}.hero p{margin-top:8px;opacity:.95;line-height:1.6}
-.box{max-width:750px;margin:auto;padding:16px}
-h3{margin:26px 0 10px;text-align:center}
-select,input{width:100%;padding:13px;border-radius:12px;border:1px solid #BBF7D0;font-size:15px;margin-bottom:12px;background:#fff}
-table{width:100%;background:#fff;border-radius:14px;overflow:hidden;border-collapse:collapse;box-shadow:0 3px 10px rgba(0,0,0,.05)}
-th{background:#16A34A;color:#fff;padding:12px;font-size:13px;text-align:left}
-td{padding:12px;border-bottom:1px solid #F0FDF4;font-size:14px}
-.best{background:#DCFCE7;font-weight:bold;color:#166534}
-.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 3px 10px rgba(0,0,0,.05);display:flex;gap:12px;align-items:center}
-.card span{font-size:38px}.card b{font-size:16px}.card p{color:#64748B;font-size:13px;margin-top:3px;line-height:1.5}
-.btn{background:#16A34A;color:#fff;border:none;padding:9px 18px;border-radius:20px;font-weight:bold;cursor:pointer;white-space:nowrap}
-.btn2{background:#F97316}
-.result{background:#DCFCE7;border-radius:14px;padding:16px;text-align:center;font-weight:bold;color:#166534;line-height:1.7}
-.note{text-align:center;font-size:13px;color:#16A34A;margin-top:8px;font-weight:bold}
-footer{text-align:center;color:#94A3B8;font-size:13px;margin:20px 0}
-@media(max-width:560px){.card{flex-wrap:wrap}}
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f3b;--soft:#555b7a;--accent:#3d42c4;--mark:#ffd84d;--line:#d8dbea;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#14172b;--card:#1e2242;--ink:#eef0fb;--soft:#b0b5d4;--accent:#a5a9ff;--mark:#ffd84d;--line:#30355a;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Figtree,system-ui,sans-serif}
+.wrap{max-width:920px;margin:auto;padding:0 20px}
+h1,h2,h3{font-family:'Bricolage Grotesque',system-ui,sans-serif;line-height:1.15}
+a{color:var(--accent);font-weight:600;text-decoration:none}
+nav{display:flex;gap:20px;flex-wrap:wrap;padding-top:20px}
+header{display:flex;gap:32px;align-items:center;justify-content:space-between;padding:56px 0}
+h1{font-size:clamp(2.6rem,9vw,5rem);font-weight:800}
+.badge{display:inline-block;background:var(--mark);color:#1b1f3b;padding:4px 12px;border-radius:99px;font-weight:700;font-size:.85rem;margin-bottom:14px}
+header p{max-width:32em;margin:16px 0;color:var(--soft)}
+header img{width:200px;height:240px;object-fit:cover;border-radius:100px 100px 12px 12px;border:6px solid var(--mark)}
+.stats{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 16px}
+.stat b{display:block;font-size:1.3rem}
+.stat span{color:var(--soft);font-size:.85rem}
+section{padding:36px 0;border-top:2px solid var(--line)}
+h2{font-size:1.9rem;margin-bottom:18px}
+h3{font-size:1.25rem}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;transition:.25s}
+article:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.14)}
+article p{color:var(--soft)}
+.featured{background:linear-gradient(135deg,#ffd84d,#ffb703);color:#1b1f3b;border:0}
+.featured p,.featured li{color:#3a3f66}
+.icon{font-size:2rem}
+ul{margin:10px 0 4px 18px;color:var(--soft)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.tag{background:rgba(61,66,196,.12);padding:3px 10px;border-radius:99px;font-size:.8rem;font-weight:700}
+.featured .tag{background:rgba(255,255,255,.55)}
+.links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btn{background:#1b1f3b;color:#fff!important;padding:9px 18px;border-radius:99px}
+.btn2{background:#fff;color:#1b1f3b!important;padding:9px 18px;border-radius:99px;border:1px solid #1b1f3b}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.cols article{margin:0}
+dt{font-weight:700;margin-top:10px}
+.cert{width:100%;height:190px;object-fit:cover;border-radius:8px;margin-bottom:14px;border:1px solid var(--line)}
+footer{padding:32px 0;border-top:2px solid var(--line)}
+.reveal{opacity:0;transform:translateY(24px);transition:.6s}
+.reveal.show{opacity:1;transform:none}
+@media(max-width:600px){header{flex-direction:column-reverse;align-items:flex-start;padding:32px 0}}
 </style>
 </head>
 <body>
-<div class="hero">
-  <h1>🌾 Krishi Mitra</h1>
-  <p>World + India + State Mandi Prices<br>Compare prices, sell at the right rate, without a broker!</p>
+<div class="wrap">
+<nav><a href="#projects">🚀 Projects</a><a href="#skills">🛠️ Skills</a><a href="#certificates">🏅 Certificates</a><a href="https://github.com/divyanshipriya8">🐙 GitHub</a></nav>
+<header>
+  <div>
+    <span class="badge">👋 Hello, I am</span>
+    <h1>Divyanshi Priya</h1>
+    <p>I build projects in Python and web technology around everyday problems, from factory sensor alerts to tools for farmers and students.</p>
+    <div class="links"><a class="btn" href="#projects">🚀 See my projects</a><a class="btn2" href="demos.html">▶️ Try live demos</a></div>
+    <div class="stats">
+      <div class="stat"><b>8+</b><span>Projects built</span></div>
+      <div class="stat"><b>3</b><span>Live demos</span></div>
+      <div class="stat"><b>6</b><span>Certificates</span></div>
+      <div class="stat"><b>3</b><span>Languages</span></div>
+    </div>
+  </div>
+  <img src="me.jpeg" alt="Photo of Divyanshi Priya">
+</header>
+
+<section id="projects">
+  <h2>🚀 Projects</h2>
+
+  <article class="featured reveal">
+    <div class="icon">🏭</div>
+    <h3>Industrial AI Platform</h3>
+    <p>Monitors factory sensor data and raises an alert before a small problem becomes a breakdown.</p>
+    <ul>
+      <li>📈 Detects sudden jumps, averages and trends</li>
+      <li>🚨 Instant alert when a jump is too large</li>
+      <li>📊 Live dashboard with charts</li>
+    </ul>
+    <div class="tags"><span class="tag">🐍 Python</span><span class="tag">📊 Data Analysis</span><span class="tag">🟢 Live</span></div>
+    <div class="links">
+      <a class="btn" href="https://industrial-ai-platform-omega.vercel.app" target="_blank">▶️ Live Demo</a>
+      <a class="btn2" href="https://github.com/divyanshipriya8/industrial-ai-platform">🐙 View Code</a>
+    </div>
+  </article>
+
+  <article class="featured reveal">
+    <div class="icon">⚙️</div>
+    <h3>Machine Failure Prediction</h3>
+    <p>Predicts how likely a machine is to fail, so maintenance can happen before the breakdown.</p>
+    <ul>
+      <li>🌡️ Checks temperature, vibration and pressure</li>
+      <li>⏱️ Risk increases with running hours</li>
+      <li>🔴 Shows a live failure risk percentage</li>
+    </ul>
+    <div class="tags"><span class="tag">🐍 Python</span><span class="tag">🤖 Machine Learning</span><span class="tag">🟢 Live</span></div>
+    <div class="links">
+      <a class="btn" href="https://machine-failure-prediction-phi.vercel.app" target="_blank">▶️ Live Demo</a>
+      <a class="btn2" href="https://github.com/divyanshipriya8/machine-failure-prediction">🐙 View Code</a>
+    </div>
+  </article>
+
+  <div class="cols">
+    <article class="reveal"><div class="icon">🌾</div><h3>Krishi Mitra</h3><p>Compares mandi prices so farmers can sell their produce without a broker.</p><div class="links"><a class="btn" href="https://divyanshipriya8.github.io/krishi-mitri/" target="_blank">▶️ Live Demo</a></div></article>
+    <article class="reveal"><div class="icon">📚</div><h3>PadhLeBhai</h3><p>A study page offering free notes and certificates to students.</p></article>
+    <article class="reveal"><div class="icon">🗳️</div><h3>Online Voting</h3><p>An OTP based voting flow with a live vote count.</p></article>
+    <article class="reveal"><div class="icon">💬</div><h3>Sentiment Analyzer</h3><p>Labels a sentence as positive or negative after removing filler words.</p></article>
+    <article class="reveal"><div class="icon">🎯</div><h3>Marks Predictor</h3><p>A linear regression demo that estimates marks from study hours.</p></article>
+    <article class="reveal"><div class="icon">🏠</div><h3>Ghar Khoj</h3><p>A prototype for finding rooms and PGs directly from owners.</p></article>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>🛠️ Skills</h2>
+  <dl class="cols">
+    <div><dt>💻 Languages</dt><dd>Python, Java, C</dd></div>
+    <div><dt>📖 Core subjects</dt><dd>Data structures, OOP, DBMS, operating systems, networks</dd></div>
+    <div><dt>🤖 Data and AI</dt><dd>Data analysis, machine learning basics, NLP basics</dd></div>
+    <div><dt>🧰 Tools</dt><dd>GitHub, Vercel, SAP S/4HANA</dd></div>
+  </dl>
+</section>
+
+<section id="certificates">
+  <h2>🏅 Certificates</h2>
+  <div class="cols">
+    <article class="reveal">
+      <a href="certificate%202.jpeg" target="_blank"><img class="cert" src="certificate%202.jpeg" alt="Yuva AI for All certificate"></a>
+      <h3>Yuva AI for All</h3>
+      <p>IndiaAI and Nasscom FutureSkills Prime<br>12 December 2026</p>
+    </article>
+    <article class="reveal">
+      <a href="certificate%201.jpeg" target="_blank"><img class="cert" src="certificate%201.jpeg" alt="Introduction to Generative AI badge"></a>
+      <h3>Introduction to Generative AI</h3>
+      <p>Google Cloud<br>Completion Badge</p>
+    </article>
+    <article class="reveal">
+      <a href="certificate%203.jpeg" target="_blank"><img class="cert" src="certificate%203.jpeg" alt="SAP S/4HANA Development certificate"></a>
+      <h3>SAP S/4HANA Development</h3>
+      <p>SAP University Alliances, Techno India University<br>February to August 2025</p>
+    </article>
+    <article class="reveal">
+      <a href="certificate%206.jpeg" target="_blank"><img class="cert" src="certificate%206.jpeg" alt="Networking Virtual Internship certificate"></a>
+      <h3>Networking Virtual Internship</h3>
+      <p>AICTE, EduSkills and Juniper Networks<br>September to November 2023</p>
+    </article>
+    <article class="reveal">
+      <a href="certificate%204.jpeg" target="_blank"><img class="cert" src="certificate%204.jpeg" alt="JNCIA-Junos certificate"></a>
+      <h3>Junos, Associate (JNCIA-Junos)</h3>
+      <p>Juniper Networks<br>2 November 2023</p>
+    </article>
+    <article class="reveal">
+      <a href="certificate%205.jpeg" target="_blank"><img class="cert" src="certificate%205.jpeg" alt="Getting Started with Networking certificate"></a>
+      <h3>Getting Started with Networking</h3>
+      <p>Juniper Networks<br>1 November 2023</p>
+    </article>
+  </div>
+</section>
+
+<footer>🐙 Find my work on <a href="https://github.com/divyanshipriya8">GitHub</a></footer>
 </div>
-
-<div class="box">
-
-<h3>🌍 1. Mandi Price: World vs India</h3>
-<select id="crop" onchange="render()">
-  <option value="wheat">🌾 Wheat</option>
-  <option value="rice">🍚 Rice (Paddy)</option>
-  <option value="potato">🥔 Potato</option>
-  <option value="onion">🧅 Onion</option>
-</select>
-<table>
-  <tr><th>Place</th><th>Price / Quintal</th><th>Status</th></tr>
-  <tr><td>🌍 World Market</td><td id="world"></td><td>🔴 High</td></tr>
-  <tr><td>🇮🇳 India Average</td><td id="india"></td><td>🟡 Medium</td></tr>
-  <tr class="best"><td>🏆 Best State</td><td id="best"></td><td>🟢 Best Price!</td></tr>
-</table>
-
-<h3>📊 2. State Wise Price Compare</h3>
-<table>
-  <tr><th>State</th><th id="stateHead">Price</th><th>Difference</th></tr>
-  <tbody id="states"></tbody>
-</table>
-<p class="note" id="advice"></p>
-
-<h3>🧮 3. How Much Will You Earn?</h3>
-<input type="number" id="qty" value="50" min="1" oninput="render()" placeholder="Enter quantity in quintals">
-<div class="result" id="earn"></div>
-
-<h3>🌱 4. Compare All Crops</h3>
-<table>
-  <tr><th>Crop</th><th>India Price</th><th>Profit Level</th></tr>
-  <tr><td>🌾 Wheat</td><td>₹2,425</td><td>⭐⭐⭐</td></tr>
-  <tr><td>🍚 Rice (Paddy)</td><td>₹2,203</td><td>⭐⭐</td></tr>
-  <tr><td>🥔 Potato</td><td>₹1,200</td><td>⭐⭐⭐⭐</td></tr>
-  <tr><td>🧅 Onion</td><td>₹2,800</td><td>⭐⭐⭐⭐⭐ Best!</td></tr>
-</table>
-
-<h3>👨‍🌾 5. Farmers Who Want to Sell</h3>
-<div class="card"><span>👨‍🌾</span><div style="flex:1"><b>Ramesh Kumar, Rohtas, Bihar</b><p>🌾 Wheat, 50 Quintal | ₹2,600 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Demo contact: +91 98XXX XXXXX')">Call Farmer</button></div>
-<div class="card"><span>👩‍🌾</span><div style="flex:1"><b>Sunita Devi, Sasaram, Bihar</b><p>🧅 Onion, 20 Quintal | ₹2,800 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Demo contact: +91 98XXX XXXXX')">Call Farmer</button></div>
-<div class="card"><span>👨‍🌾</span><div style="flex:1"><b>Mohan Singh, Punjab</b><p>🍚 Rice (Paddy), 100 Quintal | ₹2,200 / Quintal | Ready to Sell</p></div><button class="btn" onclick="alert('Demo contact: +91 98XXX XXXXX')">Call Farmer</button></div>
-
-<h3>🛒 6. Buyers Who Want to Buy</h3>
-<div class="card"><span>🏪</span><div style="flex:1"><b>Sharma Kirana Store, Patna</b><p>Wants: Wheat, 30 Quintal | Budget: ₹2,500 / Quintal</p></div><button class="btn btn2" onclick="alert('Demo contact: +91 98XXX XXXXX')">Contact</button></div>
-<div class="card"><span>🏭</span><div style="flex:1"><b>Annapurna Mill, Delhi</b><p>Wants: Rice (Paddy), 200 Quintal | Budget: ₹2,300 / Quintal</p></div><button class="btn btn2" onclick="alert('Demo contact: +91 98XXX XXXXX')">Contact</button></div>
-
-<footer>Made with ❤️ by Divyanshi Priya | Demo data based on Agmarknet and eNAM</footer>
-</div>
-
 <script>
-const data = {
-  wheat:  {name:"Wheat", world:2850, india:2425, states:[["Bihar",2600],["Haryana",2450],["Punjab",2425],["Madhya Pradesh",2410],["Uttar Pradesh",2380]]},
-  rice:   {name:"Rice (Paddy)", world:3100, india:2203, states:[["Punjab",2350],["Haryana",2280],["Uttar Pradesh",2210],["Bihar",2180],["West Bengal",2150]]},
-  potato: {name:"Potato", world:1500, india:1200, states:[["Uttar Pradesh",1350],["West Bengal",1280],["Bihar",1220],["Punjab",1180],["Madhya Pradesh",1150]]},
-  onion:  {name:"Onion", world:3200, india:2800, states:[["Maharashtra",3000],["Madhya Pradesh",2920],["Karnataka",2850],["Bihar",2800],["Rajasthan",2720]]}
-};
-const rs = n => "₹" + n.toLocaleString("en-IN");
-
-function render(){
-  const d = data[document.getElementById("crop").value];
-  const sorted = [...d.states].sort((a,b) => b[1] - a[1]);
-  const best = sorted[0];
-
-  document.getElementById("world").innerText = rs(d.world);
-  document.getElementById("india").innerText = rs(d.india);
-  document.getElementById("best").innerText = best[0] + " - " + rs(best[1]);
-  document.getElementById("stateHead").innerText = d.name + " Price";
-
-  document.getElementById("states").innerHTML = sorted.map(([state, price]) => {
-    const diff = price - d.india;
-    const label = diff > 0 ? `<span style="color:#16A34A">+ ${rs(diff)} ⬆️</span>`
-                : diff < 0 ? `<span style="color:#DC2626">- ${rs(-diff)} ⬇️</span>`
-                : "India Average";
-    return `<tr class="${state === best[0] ? "best" : ""}"><td>${state}</td><td>${rs(price)}</td><td>${label}</td></tr>`;
-  }).join("");
-
-  document.getElementById("advice").innerText =
-    "👉 " + best[0] + " has the highest price for " + d.name + ". Sell there if you can!";
-
-  const qty = Math.max(1, Number(document.getElementById("qty").value) || 1);
-  const extra = (best[1] - d.india) * qty;
-  document.getElementById("earn").innerHTML =
-    qty + " quintal " + d.name + " in " + best[0] + " = " + rs(best[1] * qty) +
-    "<br>That is " + rs(extra) + " extra compared to the India average price 🎉";
-}
-render();
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('show')}));
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
 </body>
 </html>
